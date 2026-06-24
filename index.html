@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca de Formatos · Nexus & El Club del Billete</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  :root {
+    --bg: #F8F8FA;
+    --surface: #FFFFFF;
+    --surface2: #F4F4F6;
+    --border: #E8E8EC;
+    --text: #111118;
+    --text2: #72728A;
+    --accent: #D4652A;
+    --accent2: #BC5520;
+    --accent-light: #FDF0E8;
+    --v: #5B50C8; --v-bg: #ECEAFE; --v-light: #F5F4FF; --v-border: #C8C4F0;
+    --n: #1A8A52; --n-bg: #E2F5EC; --n-light: #F0FDF6; --n-border: #A8DDBF;
+    --s: #D4652A; --s-bg: #FDF0E8; --s-light: #FFF7F2; --s-border: #F0C4A8;
+    --w1: #6C5CE7; --w1-bg: #EEF0FF; --w1-light: #F5F4FF; --w1-border: #C4C0F0;
+    --w2: #00A878; --w2-bg: #E0FAF4; --w2-light: #F0FDF9; --w2-border: #A0DFCC;
+    --w3: #E17055; --w3-bg: #FEF0EB; --w3-light: #FFF7F5; --w3-border: #F0C4B4;
+    --w4: #0984E3; --w4-bg: #E3F2FD; --w4-light: #F0F8FF; --w4-border: #A8D4F5;
+    --radius: 12px; --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; }
+
+  /* LOGIN */
+  #login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; flex-direction: column; gap: 16px; }
+  .login-box { width: 100%; max-width: 440px; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem 2rem; box-shadow: 0 2px 24px rgba(0,0,0,0.06); }
+  .login-emojis { font-size: 44px; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .login-title { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 700; line-height: 1.2; margin-bottom: 0.75rem; color: var(--text); }
+  .login-title em { font-style: italic; color: var(--accent); font-weight: 700; }
+  .login-sub { font-size: 13.5px; color: var(--text2); margin-bottom: 2rem; line-height: 1.65; max-width: 320px; margin-left: auto; margin-right: auto; }
+  .login-input { width: 100%; background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; font-family: 'Inter', sans-serif; padding: 13px 16px; outline: none; margin-bottom: 12px; transition: border-color 0.15s; }
+  .login-input:focus { border-color: var(--accent); }
+  .login-input::placeholder { color: var(--text2); }
+  .login-btn { width: 100%; background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); font-size: 15px; font-weight: 700; font-family: 'Inter', sans-serif; padding: 13px; cursor: pointer; transition: background 0.15s; }
+  .login-btn:hover { background: var(--accent2); }
+  .login-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .login-error { font-size: 13px; color: #C0392B; margin-top: 10px; min-height: 18px; }
+  .login-footer { font-size: 12px; font-style: italic; color: var(--text2); }
+
+  /* APP */
+  #app-screen { display: none; min-height: 100vh; flex-direction: column; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 100; }
+  .topbar-brand { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); }
+  .topbar-right { display: flex; align-items: center; gap: 16px; }
+  .topbar-email { font-size: 12px; color: var(--text2); }
+  .topbar-logout { font-size: 12px; color: var(--text2); background: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); transition: all 0.15s; }
+  .topbar-logout:hover { color: var(--text); background: var(--surface2); }
+  .tabs-nav { display: flex; border-bottom: 1px solid var(--border); background: var(--surface); padding: 0 28px; }
+  .tab-btn { font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif; color: var(--text2); background: none; border: none; border-bottom: 2px solid transparent; padding: 14px 0; margin-right: 24px; cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  .tab-panel { display: none; padding: 28px; max-width: 780px; margin: 0 auto; width: 100%; }
+  .tab-panel.active { display: block; }
+
+  /* SETUP */
+  .cal-setup { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 24px; box-shadow: 0 1px 8px rgba(0,0,0,0.04); }
+  .cal-setup-title { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+  .cal-setup p { font-size: 13px; color: var(--text2); margin-bottom: 22px; }
+  .setup-label { font-size: 11px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; display: block; }
+  .goal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+  .goal-card { background: var(--surface2); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 16px 10px; cursor: pointer; text-align: center; transition: border-color 0.15s, background 0.15s; }
+  .goal-card:hover { border-color: var(--accent); }
+  .goal-card.selected { border-color: var(--accent); background: var(--accent-light); }
+  .goal-card .g-icon { font-size: 24px; margin-bottom: 7px; }
+  .goal-card .g-title { font-size: 13px; font-weight: 700; margin-bottom: 3px; color: var(--text); }
+  .goal-card .g-desc { font-size: 11px; color: var(--text2); line-height: 1.4; }
+  .freq-row { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; flex-wrap: wrap; }
+  .freq-row label { font-size: 13px; color: var(--text2); }
+  .freq-row input[type=range] { flex: 1; min-width: 100px; accent-color: var(--accent); }
+  .freq-val { font-size: 14px; font-weight: 700; min-width: 100px; color: var(--text); }
+  .dist-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+  .dist-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .dist-card .dl { font-size: 11px; color: var(--text2); margin-bottom: 4px; }
+  .dist-card .dn { font-size: 20px; font-weight: 700; color: var(--text); }
+  .dist-card .ds { font-size: 11px; color: var(--text2); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: background 0.15s; }
+  .btn:hover { background: var(--surface2); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: transparent; font-weight: 700; }
+  .btn-primary:hover { background: var(--accent2); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* CAL DISPLAY */
+  .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+  .cal-header h3 { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  .leg-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text2); }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .cal-hint { font-size: 12px; color: var(--text2); margin-bottom: 18px; }
+
+  /* WEEK BLOCKS */
+  .week-block { margin-bottom: 12px; border-radius: var(--radius); background: var(--surface); overflow: hidden; border: 1.5px solid var(--border); }
+  .week-block[data-week="1"] { border-color: var(--w1-border); }
+  .week-block[data-week="2"] { border-color: var(--w2-border); }
+  .week-block[data-week="3"] { border-color: var(--w3-border); }
+  .week-block[data-week="4"] { border-color: var(--w4-border); }
+
+  .week-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 10px 18px 9px; }
+  .week-block[data-week="1"] .week-label { background: var(--w1-light); color: var(--w1); border-bottom: 1px solid var(--w1-border); }
+  .week-block[data-week="2"] .week-label { background: var(--w2-light); color: var(--w2); border-bottom: 1px solid var(--w2-border); }
+  .week-block[data-week="3"] .week-label { background: var(--w3-light); color: var(--w3); border-bottom: 1px solid var(--w3-border); }
+  .week-block[data-week="4"] .week-label { background: var(--w4-light); color: var(--w4); border-bottom: 1px solid var(--w4-border); }
+
+  .day-item { border-bottom: 1px solid var(--border); }
+  .day-item:last-child { border-bottom: none; }
+
+  .day-row { display: grid; grid-template-columns: 56px 1fr auto 24px; align-items: center; gap: 12px; padding: 12px 18px; cursor: pointer; transition: background 0.1s; background: var(--surface); }
+  .day-row:hover { background: var(--surface2); }
+  .day-name { font-size: 12px; color: var(--text2); font-weight: 600; }
+  .format-name-cal { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--text); }
+  .day-chevron { font-size: 10px; color: var(--text2); transition: transform 0.2s; }
+  .day-chevron.open { transform: rotate(180deg); }
+
+  /* Week-colored open row */
+  .week-block[data-week="1"] .day-row.row-open { background: var(--w1-bg); }
+  .week-block[data-week="2"] .day-row.row-open { background: var(--w2-bg); }
+  .week-block[data-week="3"] .day-row.row-open { background: var(--w3-bg); }
+  .week-block[data-week="4"] .day-row.row-open { background: var(--w4-bg); }
+  .week-block[data-week="1"] .day-chevron.open { color: var(--w1); }
+  .week-block[data-week="2"] .day-chevron.open { color: var(--w2); }
+  .week-block[data-week="3"] .day-chevron.open { color: var(--w3); }
+  .week-block[data-week="4"] .day-chevron.open { color: var(--w4); }
+
+  /* CAT PILLS */
+  .cat-pill { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .pill-v { background: var(--v-bg); color: var(--v); }
+  .pill-n { background: var(--n-bg); color: var(--n); }
+  .pill-s { background: var(--s-bg); color: var(--s); }
+
+  /* DAY DETAIL */
+  .day-detail { display: none; padding: 22px 22px 24px 22px; border-top: 1px solid var(--border); background: var(--surface); }
+  .day-detail.open { display: block; }
+
+  /* DETAIL SECTIONS */
+  .detail-section { margin-bottom: 18px; }
+  .detail-section:last-child { margin-bottom: 0; }
+  .detail-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .detail-text { font-size: 13.5px; line-height: 1.7; color: var(--text); }
+  .detail-steps { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .detail-steps li { display: flex; gap: 10px; font-size: 13.5px; line-height: 1.6; color: var(--text); }
+  .step-n { font-size: 12px; font-weight: 700; min-width: 18px; padding-top: 2px; }
+  .detail-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .detail-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 5px 13px; border-radius: var(--radius-sm); border: 1.5px solid; text-decoration: none; background: var(--surface); transition: opacity 0.15s; }
+  .detail-link:hover { opacity: 0.7; }
+
+  /* Week-colored detail accents */
+  .week-block[data-week="1"] .detail-title { color: var(--w1); }
+  .week-block[data-week="1"] .step-n { color: var(--w1); }
+  .week-block[data-week="1"] .detail-link { border-color: var(--w1-border); color: var(--w1); background: var(--w1-light); }
+  .week-block[data-week="2"] .detail-title { color: var(--w2); }
+  .week-block[data-week="2"] .step-n { color: var(--w2); }
+  .week-block[data-week="2"] .detail-link { border-color: var(--w2-border); color: var(--w2); background: var(--w2-light); }
+  .week-block[data-week="3"] .detail-title { color: var(--w3); }
+  .week-block[data-week="3"] .step-n { color: var(--w3); }
+  .week-block[data-week="3"] .detail-link { border-color: var(--w3-border); color: var(--w3); background: var(--w3-light); }
+  .week-block[data-week="4"] .detail-title { color: var(--w4); }
+  .week-block[data-week="4"] .step-n { color: var(--w4); }
+  .week-block[data-week="4"] .detail-link { border-color: var(--w4-border); color: var(--w4); background: var(--w4-light); }
+
+  /* BIBLIOTECA */
+  .lib-search { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; font-family: 'Inter', sans-serif; padding: 11px 14px; outline: none; width: 100%; margin-bottom: 14px; transition: border-color 0.15s; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+  .lib-search:focus { border-color: var(--accent); }
+  .lib-search::placeholder { color: var(--text2); }
+
+  /* Category-colored filters */
+  .lib-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .lib-filter { font-size: 12px; font-weight: 700; padding: 7px 16px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text2); cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; }
+  .lib-filter.active-all { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .lib-filter.active-v { background: var(--v); color: #fff; border-color: var(--v); }
+  .lib-filter.active-n { background: var(--n); color: #fff; border-color: var(--n); }
+  .lib-filter.active-s { background: var(--s); color: #fff; border-color: var(--s); }
+
+  .lib-group-title { font-size: 10px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.1em; margin: 20px 0 8px; }
+
+  /* Lib cards */
+  .lib-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 6px; }
+  .lib-card-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; cursor: pointer; gap: 10px; transition: background 0.1s; }
+  .lib-card-header:hover { background: var(--surface2); }
+  .lib-card-name { font-size: 14px; font-weight: 600; flex: 1; color: var(--text); }
+
+  /* Category-colored open header */
+  .lib-card.open-v .lib-card-header { background: var(--v-bg); border-bottom: 1px solid var(--v-border); }
+  .lib-card.open-n .lib-card-header { background: var(--n-bg); border-bottom: 1px solid var(--n-border); }
+  .lib-card.open-s .lib-card-header { background: var(--s-bg); border-bottom: 1px solid var(--s-border); }
+  .lib-card.open-v .chevron { color: var(--v); }
+  .lib-card.open-n .chevron { color: var(--n); }
+  .lib-card.open-s .chevron { color: var(--s); }
+
+  .lib-card-body { display: none; padding: 22px 22px 24px 22px; background: var(--surface); }
+  .lib-card-body.open { display: block; }
+
+  /* Cat-colored detail inside lib */
+  .lib-card-body.cat-v .detail-title { color: var(--v); }
+  .lib-card-body.cat-v .step-n { color: var(--v); }
+  .lib-card-body.cat-v .detail-link { border-color: var(--v-border); color: var(--v); background: var(--v-light); }
+  .lib-card-body.cat-n .detail-title { color: var(--n); }
+  .lib-card-body.cat-n .step-n { color: var(--n); }
+  .lib-card-body.cat-n .detail-link { border-color: var(--n-border); color: var(--n); background: var(--n-light); }
+  .lib-card-body.cat-s .detail-title { color: var(--s); }
+  .lib-card-body.cat-s .step-n { color: var(--s); }
+  .lib-card-body.cat-s .detail-link { border-color: var(--s-border); color: var(--s); background: var(--s-light); }
+
+  .chevron { font-size: 11px; color: var(--text2); transition: transform 0.2s, color 0.15s; }
+  .chevron.open { transform: rotate(180deg); }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-emojis">🤳✨</div>
+    <h1 class="login-title">Biblioteca de<br><em>formatos</em></h1>
+    <p class="login-sub">Introduce tu email para acceder a tu biblioteca de formatos y genera tu calendario personalizado de los próximos 30 días.</p>
+    <input class="login-input" type="email" id="email-input" placeholder="tu@email.com" />
+    <button class="login-btn" id="login-btn" onclick="handleLogin()">Entrar</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+  <p class="login-footer">App exclusiva para alumnos del Club del Billete y Nexus</p>
+</div>
+
+<!-- APP -->
+<div id="app-screen">
+  <div class="topbar">
+    <div class="topbar-brand">Vamos a petarlo este mes</div>
+    <div class="topbar-right">
+      <span class="topbar-email" id="user-email-display"></span>
+      <button class="topbar-logout" onclick="handleLogout()">Salir</button>
+    </div>
+  </div>
+  <div class="tabs-nav">
+    <button class="tab-btn active" onclick="switchTab('calendario',this)">📅 Mi calendario</button>
+    <button class="tab-btn" onclick="switchTab('biblioteca',this)">📚 Biblioteca</button>
+  </div>
+
+  <!-- CALENDARIO -->
+  <div class="tab-panel active" id="tab-calendario">
+    <div id="cal-setup-panel">
+      <div class="cal-setup">
+        <div class="cal-setup-title">Genera tu calendario</div>
+        <p>Elige tu prioridad ahora mismo y cuántas veces publicas por semana.</p>
+        <span class="setup-label">¿Cuál es tu objetivo este mes?</span>
+        <div class="goal-grid">
+          <div class="goal-card" onclick="selectGoal('crecer',this)"><div class="g-icon">🚀</div><div class="g-title">Crecer</div><div class="g-desc">Más alcance y seguidores nuevos</div></div>
+          <div class="goal-card" onclick="selectGoal('comunidad',this)"><div class="g-icon">🤝</div><div class="g-title">Comunidad</div><div class="g-desc">Conexión y engagement</div></div>
+          <div class="goal-card" onclick="selectGoal('vender',this)"><div class="g-icon">💰</div><div class="g-title">Vender</div><div class="g-desc">Leads, DMs y ventas</div></div>
+        </div>
+        <span class="setup-label">Posts por semana</span>
+        <div class="freq-row">
+          <input type="range" min="3" max="7" value="5" id="freq-slider" oninput="updateFreq(this.value)" />
+          <span class="freq-val" id="freq-display">5 posts/semana</span>
+        </div>
+        <span class="setup-label">Distribución del mes</span>
+        <div class="dist-row">
+          <div class="dist-card"><div class="dl">Viralidad</div><div class="dn" id="d-v">—</div><div class="ds" id="d-v-p">—</div></div>
+          <div class="dist-card"><div class="dl">Nutrir</div><div class="dn" id="d-n">—</div><div class="ds" id="d-n-p">—</div></div>
+          <div class="dist-card"><div class="dl">Ventas</div><div class="dn" id="d-s">—</div><div class="ds" id="d-s-p">—</div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="gen-btn" onclick="generateCalendar()" disabled>Generar calendario</button>
+        </div>
+      </div>
+    </div>
+    <div id="cal-display" style="display:none">
+      <div class="cal-header">
+        <h3 id="cal-title">Tu calendario</h3>
+        <div class="btn-row">
+          <button class="btn" onclick="downloadPDF()">⬇ Descargar PDF</button>
+          <button class="btn" onclick="showSetup()">↺ Nuevo calendario</button>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-dot" style="background:var(--v)"></div>Viralidad</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--n)"></div>Nutrir</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--s)"></div>Ventas</div>
+      </div>
+      <p class="cal-hint">Haz clic en cualquier formato para ver su ficha completa.</p>
+      <div id="cal-body"></div>
+    </div>
+  </div>
+
+  <!-- BIBLIOTECA -->
+  <div class="tab-panel" id="tab-biblioteca">
+    <input class="lib-search" type="text" placeholder="Buscar formato..." oninput="filterLib(this.value)" />
+    <div class="lib-filters">
+      <button class="lib-filter active-all" id="filt-all" onclick="setLibCat('all',this)">Todos (45)</button>
+      <button class="lib-filter" id="filt-v" onclick="setLibCat('v',this)">Viralidad</button>
+      <button class="lib-filter" id="filt-n" onclick="setLibCat('n',this)">Nutrir</button>
+      <button class="lib-filter" id="filt-s" onclick="setLibCat('s',this)">Ventas</button>
+    </div>
+    <div id="lib-list"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycby0vZiDJhDWy3674IR8db2TW8XQrWtsaEOo0Bnntc62gK3ZHIAkdcFL5ljzm6EOWvuoig/exec';
+const FORMATS=[
+  {cat:'v',group:'Comparación y confrontación',name:'Comparación ¿Qué es mejor?',consiste:'Enfrentas dos opciones, herramientas o caminos de tu nicho y dejas que la audiencia elija bando.',funciona:'El cerebro decide por comparación, no por descripción aislada. Dos opciones frente a frente disparan comentarios y compartidos.',como:['Elige dos opciones que tu audiencia ya se cuestiona.','Establece 2-3 criterios claros: velocidad, coste, resultado.','Recorre cada criterio dando tu opinión con una razón concreta, sin ser tibio.','Declara un ganador y justifícalo en una frase.','Cierra con una pregunta directa: "¿Con cuál te quedas tú?"'],links:['https://www.instagram.com/reel/DYARXFMR0rY/','https://www.instagram.com/reel/DZsjFOhIKaY/','https://www.instagram.com/reel/DWzHCNHgsZD/','https://www.instagram.com/reel/DMh6fP4xNPS/']},
+  {cat:'v',group:'Comparación y confrontación',name:'Pantalla dividida',consiste:'Muestras en paralelo dos opciones enfrentadas, dos versiones del mismo proceso en el mismo frame.',funciona:'La simultaneidad elimina la duda: el espectador ve la diferencia en tiempo real. Altísima retención porque obliga a mirar los dos lados a la vez.',como:['Divide el frame en dos mitades con etiquetas claras desde el segundo 0.','Ambos lados ejecutan la misma tarea al mismo tiempo.','Deja que la diferencia hable sola.','Añade un zoom al lado ganador en el clímax.','CTA sobre cuál replicar.'],links:['https://www.instagram.com/reel/DW6xcJ0D0xm/','https://www.instagram.com/reel/DQ2HpWWjw7i/','https://www.instagram.com/reel/DEutJceICCC/','https://www.instagram.com/reel/DYZy_4zqlWo/','https://www.instagram.com/reel/DLkFiGNNne6/','https://www.instagram.com/reel/DZvZrnkvHuF/']},
+  {cat:'v',group:'Comparación y confrontación',name:'Pelea entre opciones',consiste:'Confrontación directa entre dos caminos donde tú arbitras y declaras ganador.',funciona:'La polarización multiplica comentarios: la gente defiende su lado. Tomar postura clara construye autoridad.',como:['Plantea el duelo con tensión desde el gancho.','Ronda por ronda: muestra el resultado de cada opción en una métrica concreta.','Marca el ganador de cada ronda si corresponde.','Veredicto final con postura clara, nada de "depende".','CTA de bando para detonar comentarios.'],links:['https://vm.tiktok.com/ZNRTQMeN3/','https://vm.tiktok.com/ZNRTQSKxB/','https://vm.tiktok.com/ZNRTQjT9j/','https://vm.tiktok.com/ZNRTQ67PE/']},
+  {cat:'v',group:'Comparación y confrontación',name:'Expectativa vs Realidad',consiste:'Contrastar lo que la gente cree que es algo con lo que realmente ocurre.',funciona:'El contraste sorpresa genera re-watch. La honestidad construye conexión real y combate la comparación tóxica.',como:['Muestra la expectativa idealizada en los primeros 2 segundos.','Corte seco a la realidad con versión caótica.','Exagera el contraste para el humor sin perder credibilidad.','Usa un audio que marque el cambio de tono.','Caption que valide la experiencia.'],links:['https://www.instagram.com/reel/DBtOrOKsQjv/','https://www.instagram.com/reel/DRPX0iGANVV/']},
+  {cat:'v',group:'Disrupción y controversia',name:'No hagas X, haz Y',consiste:'Señalas una práctica que la mayoría hace mal y das la alternativa correcta de inmediato.',funciona:'El "deja de hacer" para el scroll por miedo a estar equivocándose. La corrección inmediata entrega valor y posiciona autoridad.',como:['Gancho disruptivo que señale lo que están haciendo mal.','Explica la razón.','Presenta Y como alternativa mostrando el resultado diferente.','Cierra con CTA a que te sigan para no cometer estos errores.'],links:['https://www.instagram.com/reel/DWUXC0QDqni/','https://www.instagram.com/reel/DW1TxzrEb_l/']},
+  {cat:'v',group:'Disrupción y controversia',name:'Lo estás haciendo mal',consiste:'Señalas un error muy extendido que tu audiencia comete sin saberlo.',funciona:'Nadie quiere estar haciéndolo mal. Ese miedo frena el scroll y dispara el guardado.',como:['Gancho potente que señale el error.','Explica lo que están haciendo mal y cómo hacerlo de la manera correcta.','Cierra con CTA a que te sigan o que comenten.'],links:['https://www.instagram.com/reel/DQKI3aRjcwz/','https://www.instagram.com/reel/DCZoeDJtlCV/']},
+  {cat:'v',group:'Disrupción y controversia',name:'Lo que nadie te dice de X',consiste:'Revelas la cara oculta de algo que tu audiencia da por sentado.',funciona:'El vacío de información dispara curiosidad pura. Las verdades que no te cuentan generan guardados y comentarios de validación.',como:['Gancho de curiosidad.','Enumeración de lo que quieres revelar.','CTA de comentar o seguirte para más.'],links:['https://www.instagram.com/reel/DUaC1V7jXhn/']},
+  {cat:'v',group:'Disrupción y controversia',name:'Unpopular opinion',consiste:'Declaras en voz alta algo que piensas pero que va contra la corriente de tu sector.',funciona:'La polémica controlada dispara comentarios a favor y en contra, señal que el algoritmo premia.',como:['Gancho texto: la opinión impopular.','La afirmación que duele, sin rodeos.','El argumento que la sostiene: una razón fuerte y específica.','Un caso real o ejemplo que lo prueba.','CTA pidiendo opinión o si están de acuerdo.'],links:['https://www.instagram.com/reel/DWPHBadESDx/','https://www.instagram.com/reel/DTvVTgtCFab/','https://www.instagram.com/reel/DY3fNlvsbI_/']},
+  {cat:'v',group:'Disrupción y controversia',name:'Opinión polémica',consiste:'Das tu postura personal sobre un tema que divide a tu sector, con más carga emocional.',funciona:'Cuando alguien habla desde la convicción genuina, la audiencia lo siente. Genera comentarios apasionados y construye tribu.',como:['Arranca con el gancho de texto con la opinión polar.','Expón la postura que defiendes sin matices.','Cuenta por qué la tienes: qué viviste o viste.','Anticipa la objeción más obvia y respóndela de frente.','CTA a opinión o comentar.'],links:['https://vm.tiktok.com/ZNRTft77A/','https://vm.tiktok.com/ZNRTfssvh/','https://vm.tiktok.com/ZNRTfn8ta/']},
+  {cat:'v',group:'Disrupción y controversia',name:'Comentando vídeo viral',consiste:'Reaccionas o comentas en pantalla un vídeo viral de tu nicho añadiendo tu perspectiva experta.',funciona:'Roba el alcance del vídeo original y lo redirige hacia ti.',como:['Elige un vídeo viral que tu audiencia probablemente ya haya visto.','Pon en pantalla el inicio del vídeo o el trozo concreto que quieras comentar.','Extrae el punto clave del vídeo en una frase.','Da tu perspectiva o corrección con una razón concreta.','CTA a comentar opinando.'],links:['https://www.instagram.com/reel/DS27UbJDesl/','https://www.instagram.com/reel/DOKLZL5AVdF/','https://vm.tiktok.com/ZNRTybVJc/','https://vm.tiktok.com/ZNRTfeY6c/']},
+  {cat:'v',group:'Disrupción y controversia',name:'¿Merece la pena?',consiste:'Evalúas con honestidad si algo vale realmente lo que promete.',funciona:'Una evaluación sin postureo genera confianza y se comparte con quien tiene la misma duda.',como:['Anuncia qué vas a evaluar y por qué la gente lo considera.','Da tu veredicto directo al principio, no al final.','Argumenta con 2-3 razones concretas basadas en tu experiencia real.','Menciona para quién sí y para quién no.','CTA: "¿Tú lo has probado? Cuéntame".'],links:['https://www.instagram.com/reel/DMgGJxCIigG/','https://vm.tiktok.com/ZNRTycGYK/']},
+  {cat:'v',group:'Rankings y clasificación',name:'Ranking de elementos',consiste:'Ordenas varias cosas del mismo tipo de peor a mejor con un criterio experto claro.',funciona:'El ranking dispara curiosidad y debate. La numeración mantiene altísima retención.',como:['Anuncia el ranking y el criterio desde el segundo 0.','Sube posición por posición creando suspenso.','Justifica cada puesto con una razón concreta.','Revela el número 1 como clímax.','CTA a seguirte o comentar.'],links:['https://www.instagram.com/reel/DUVVcSKDAxa/','https://www.instagram.com/reel/DZ2UxKLhn0x/','https://www.instagram.com/reel/DZEW67bsz5v/','https://www.instagram.com/reel/DQJrueCiONh/']},
+  {cat:'v',group:'Rankings y clasificación',name:'Malo Bueno Mejor',consiste:'Muestras tres versiones del mismo resultado: la mala, la correcta y la óptima.',funciona:'La progresión de tres niveles permite ubicarse y querer subir. El nivel "mejor" genera guardados.',como:['Elige un output concreto que tu audiencia produce.','Muestra la versión mala con diagnóstico rápido.','Muestra la versión buena con la mejora principal.','Muestra la versión mejor con lo que la hace superior.','CTA a seguirte o comentar.'],links:['https://www.instagram.com/reel/DXksyxWEhHH/','https://www.instagram.com/reel/DVbGBc4DQ_-/','https://www.instagram.com/reel/DYNJIScMG5o/']},
+  {cat:'v',group:'Rankings y clasificación',name:'Si estás en X nivel',consiste:'Segmentas a tu audiencia por nivel y das una recomendación distinta para cada uno.',funciona:'La auto-identificación es irresistible. Genera comentarios y guardados porque cada espectador quiere ver qué corresponde a su etapa.',como:['Define niveles claros con características reconocibles.','Para cada nivel, da una acción o consejo específico y distinto.','Marca dónde se atasca la mayoría.','Muestra el nivel final como meta aspiracional.','CTA a comentar.'],links:['https://www.tiktok.com/@elsensei/video/7607913791577181454']},
+  {cat:'v',group:'Rankings y clasificación',name:'Puntuando 1-10',consiste:'Evalúas estrategias, herramientas o acciones de tu nicho con una puntuación y tu criterio experto.',funciona:'El número crea curiosidad. La gente quiere saber si su puntuación coincide e invita a comentar.',como:['Anuncia qué se va a puntuar.','Presenta cada elemento, da la nota y la razón en una frase.','Sé honesto y un poco picante: las notas extremas generan más reacción.','CTA a comentar si están de acuerdo o a seguirte.'],links:['https://www.instagram.com/reel/DP4SiGMjI4o/','https://www.instagram.com/reel/DWPBJYljLwL/']},
+  {cat:'v',group:'Rankings y clasificación',name:'Mito vs Realidad',consiste:'Desmientes creencias falsas muy extendidas en tu nicho.',funciona:'Las creencias falsas duelen cuando se rompen. Quien no sabía el mito guarda; quien lo creía debate.',como:['Elige 3-5 mitos que tu audiencia repite como si fueran verdad.','Presenta cada mito con claridad, sin atacar a quien lo cree.','La realidad en una frase directa con la razón que lo prueba.','El mito más sorprendente al final.','CTA a que te sigan o que comenten si habían caído.'],links:['https://www.instagram.com/reel/DXexEpNDU-O/','https://www.instagram.com/reel/DYAbYpJtl3e/']},
+  {cat:'v',group:'Tendencias y formatos rápidos',name:'Audio en tendencia + texto',consiste:'Usas un audio viral del momento combinado con texto que conecta ese audio con tu nicho.',funciona:'El audio trending ya tiene distribución propia. El overlay de texto lo adapta a tu contexto.',como:['Detecta un audio en subida que aún no esté saturado en tu nicho.','Escribe un texto-gancho en el primer beat.','Añade un giro de texto en el drop o momento clave.','Remate alineado al final del sonido.','CTA en caption o en el propio texto del vídeo.'],links:['https://www.instagram.com/reel/DV85OqrjZ5H/','https://www.instagram.com/reel/DL72mvEux-b/']},
+  {cat:'v',group:'Tendencias y formatos rápidos',name:'POV con texto en pantalla',consiste:'Pones a la audiencia EN la escena con "POV:" + texto que dramatiza un momento cotidiano de tu nicho.',funciona:'El "POV" activa proyección inmediata. La identificación dispara guardados y compartidos.',como:['Gancho texto que ponga "POV: [situación con la que se identifican]".','Gesto o acción que ilustre la escena sin palabras.','Audio trending que cargue la emoción del momento.','Giro o punchline visual si tiene sentido.','CTA a leer la descripción si cobra sentido.'],links:['https://www.instagram.com/reel/DWhUOvHjgZJ/','https://www.instagram.com/reel/DYNteLhMWxd/','https://www.instagram.com/reel/DQuSuHqkapU/']},
+  {cat:'v',group:'Curiosidad y participación',name:'Entrevista de calle',consiste:'Paras a personas reales y les haces preguntas relacionadas sobre tu nicho. Idealmente buscando temas polémicos. Buscamos salseo.',funciona:'La anticipación y curiosidad a las respuestas disparan la retención y comparación. La espontaneidad sin guion da mucha autenticidad.',como:['Elige unas cuantas preguntas para hacer.','Graba las respuestas espontáneas de varias personas.','Selecciona las más interesantes o sorprendentes al editar.','Interactúa de forma cercana y natural.','Edita momentos clave para mayor retención. CTA a seguirte.'],links:['https://vm.tiktok.com/ZNRTy9L9u/','https://www.instagram.com/reel/DWEJqn-CGfP/']},
+  {cat:'v',group:'Curiosidad y participación',name:'Humor de nicho',consiste:'Un reel corto recreando una situación típica que le pasa a la gente de tu nicho con la que se puedan sentir identificados.',funciona:'Genera sentimiento de "me entiende". Si es una situación cómica y se echa una risa, lo más probable es que lo comparta o repostee, dándote un buen alcance y visibilidad.',como:['Piensa en una situación típica de tu nicho para recrear de una manera graciosa.','Grábate un clip cortito recreándolo.','Añade texto en pantalla que explique la situación.','CTA a cómo solucionarlo.'],links:['https://www.instagram.com/reel/DXZjGj2CASx/','https://www.instagram.com/reel/DXHwiVwANMM/']},
+  {cat:'v',group:'Impacto visual',name:'Antes y Después',consiste:'Muestras una transformación real y concreta: de un resultado mediocre a uno potente.',funciona:'El contraste activa el sesgo de transformación. Genera deseo inmediato y guardados.',como:['Muestra el "antes" con honestidad, sin filtros.','Transición rápida al "después" — corte seco o swipe.','Deja el resultado en pantalla.','CTA a descripción para explicar cómo se ha hecho (si tiene sentido).'],links:['https://vm.tiktok.com/ZNRTfjJ7A/','https://vm.tiktok.com/ZNRTfr9Rg/']},
+  {cat:'v',group:'Impacto visual',name:'Transición de transformación',consiste:'Un corte o transición visual que pasa de un estado caótico al resultado final pulido.',funciona:'La transición satisfactoria sincronizada con música genera repetición del vídeo y sube el alcance.',como:['Primero grabando cómo estaba al inicio.','Gatillo de transición al beat: chasquido, giro, tapar la cámara.','Revelación del estado B pulido.','Micro-detalle satisfactorio que cierre la transformación.'],links:['https://vm.tiktok.com/ZNRTfNFJd/','https://vm.tiktok.com/ZNRTf21hV/','https://www.instagram.com/reel/DYXslNnRZfC/']},
+  {cat:'n',group:'Storytelling',name:'Storytime de fracaso',consiste:'Cuentas un error o fracaso real de tu negocio en primera persona mientras haces una tarea cotidiana.',funciona:'La vulnerabilidad activa conexión parasocial. El bucle narrativo abierto retiene hasta el final.',como:['Gancho de texto: frase potente de lo que vamos a contar.','Contexto breve de la apuesta.','El momento exacto donde todo se cayó sin edulcorarlo.','Qué perdiste en cifras o consecuencias concretas.','La lección aplicable hoy más un giro que deje esperanza.'],links:['https://www.instagram.com/reel/DZtTE3NopXq/','https://www.instagram.com/reel/DZLCoC0s99J/']},
+  {cat:'n',group:'Storytelling',name:'Tu yo del pasado',consiste:'Aconsejas directamente a una versión anterior a ti para que las personas en ese punto se sientan identificadas.',funciona:'Genera sentimiento de identificación y de tener información privilegiada que tú no tuviste.',como:['Empieza por un gancho que nos hable de qué vamos a aprender de esa versión.','Reconoce el dolor o la duda de esa etapa sin minimizarla.','Revela el aprendizaje que lo cambió todo.','CTA a que comenten.'],links:['https://www.instagram.com/reel/DXc_swNjBJu/','https://www.instagram.com/reel/DHohR4dI7RE/']},
+  {cat:'n',group:'Storytelling',name:'Construyendo en público',consiste:'Documentas en tiempo real el proceso de construir algo desde el primer día. Formato episódico.',funciona:'Crea adicción de serie. La vulnerabilidad del proceso construye confianza que luego convierte.',como:['"Día X/? construyendo [proyecto]" como gancho de serie.','Estado actual honesto, incluyendo lo que no funciona todavía.','Avance concreto del día: qué hiciste, qué decidiste, qué aprendiste.','Mini-cliffhanger: "Mañana resuelvo [problema pendiente]".','CTA: "Sígueme para no perderte X".'],links:['https://www.instagram.com/reel/C_2Ay0BOfwF/','https://www.instagram.com/reel/DIL6q8YBrdO/','https://www.instagram.com/reel/DNPHHpTAme2/']},
+  {cat:'n',group:'Storytelling',name:'Carrusel Storytelling',consiste:'Una historia narrada en formato deslizable con gancho en la primera diapositiva y revelación progresiva.',funciona:'El storytelling genera conexión emocional que se traduce en compartidos y comentarios largos.',como:['Slide 1: gancho-pregunta o afirmación que abre un loop.','Cuenta una historia o reflexión que haga que la audiencia sienta que te conoce un poco más.','Cierre emocional.'],links:['https://www.instagram.com/p/DZcmXriCE8V/','https://www.instagram.com/p/DVjI1qeFqcC/','https://www.instagram.com/p/DXCk2oZjJx7/']},
+  {cat:'n',group:'Storytelling',name:'El error que me costó X',consiste:'Cuentas un error propio con consecuencia concreta — tiempo, dinero, clientes — en formato storytime corto.',funciona:'Las pérdidas movilizan más que las ganancias. La vulnerabilidad genera conexión y convierte en guardados.',como:['Gancho: "El error que me costó [cifra concreta]" sin preámbulo.','Contexto mínimo: qué estabas intentando lograr.','El momento exacto donde todo se cayó.','Qué perdiste en cifras o consecuencias concretas.','La lección aplicable hoy con un giro esperanzador.'],links:['https://www.instagram.com/reel/DZduZbhpu_7/','https://www.instagram.com/reel/DYP7WoAttB8/']},
+  {cat:'n',group:'Educación',name:'Micro tutorial',consiste:'Enseñas a hacer algo específico de principio a fin en menos de 60 segundos.',funciona:'Es el rey de los guardados porque entrega utilidad inmediata.',como:['Gancho de utilidad concreta: "Cómo hacer X".','Muestra los pasos en pantalla mientras los ejecutas, sin relleno.','Ritmo veloz: cada segundo enseña algo.','Resultado final visible al cierre.','CTA: "Guárdalo para cuando lo necesites".'],links:['https://vm.tiktok.com/ZNRTyGeQH/','https://vm.tiktok.com/ZNRTyb8y6/']},
+  {cat:'n',group:'Educación',name:'Analizando X',consiste:'Analizas en voz alta un caso real y diseccionas por qué funciona o falla.',funciona:'Revelar el "por qué detrás" satisface la curiosidad y demuestra expertise profundo.',como:['Anuncia el análisis con intriga.','Muestra el caso real en pantalla.','Desgrana 3-4 elementos clave que lo hacen funcionar.','Extrae la lección replicable para tu audiencia.','CTA a analizar algo suyo, a comentar o seguirte.'],links:['https://vm.tiktok.com/ZNRTy3DRR/','https://vm.tiktok.com/ZNRTy7teQ/']},
+  {cat:'n',group:'Educación',name:'Consejo de tema caliente',consiste:'Conectas una tendencia o novedad del momento con tu nicho y das tu ángulo práctico.',funciona:'El algoritmo premia contenido sobre temas en subida. Te posiciona como alguien al día.',como:['Detecta una novedad relevante en las últimas 48-72 horas.','Arranca con la noticia o cambio en una frase.','Explica en lenguaje simple qué significa para tu audiencia.','Da tu ángulo o consejo práctico.','CTA a que te sigan para más / estar al día en su nicho.'],links:['https://www.instagram.com/reel/DXmXlWJCHYu/','https://www.instagram.com/reel/DXHi7YJslTs/','https://vm.tiktok.com/ZNRTXDrNk/','https://vm.tiktok.com/ZNRTXsuB2/']},
+  {cat:'n',group:'Educación',name:'Si X haría X',consiste:'Explicas lo que harías si estuvieras en la situación que estás creando.',funciona:'Se sienten identificados y sienten que reciben información de alguien que ya está donde ellos quieren.',como:['Elige el punto de partida del caso.','Explica paso a paso lo que harías y por qué.','Da un ejemplo concreto si tiene sentido.','CTA a que te sigan para más.'],links:['https://www.instagram.com/reel/DOMCOzAiMCj/','https://www.instagram.com/reel/DTOMCVujcOG/','https://www.instagram.com/reel/DN2wQnhQsDx/']},
+  {cat:'n',group:'Educación',name:'Presentación en pantalla',consiste:'Hablas a cámara con el ordenador o tablet en la mano pasando diapositivas mientras explicas.',funciona:'La presentación transmite preparación y expertise. Retiene mejor que el talking head plano.',como:['Prepara 4-6 slides con una idea clave por slide.','Arranca hablando a cámara con el ordenador en mano.','Ve pasando los slides sincronizados con lo que explicas.','Habla siempre mirando a cámara, no a la pantalla.','CTA a que te sigan para más.'],links:['https://www.instagram.com/reel/DYyV-ZNROo1/']},
+  {cat:'n',group:'Educación',name:'Carrusel Checklist Guardable',consiste:'Una lista de verificación accionable punto por punto sobre una tarea concreta.',funciona:'Se percibe como herramienta reutilizable. Cada ítem que el lector no hace genera un micro-impulso de guardar.',como:['Slide 1: gancho potente con para qué quieren esa checklist.','Slides con toda la lista.','CTA de guardar, seguir o comentar.'],links:['https://www.instagram.com/p/DVYkj89kaUy/']},
+  {cat:'n',group:'Educación',name:'Carrusel Recursos / Herramientas',consiste:'Recopilas las mejores herramientas o recursos de tu nicho en un solo carrusel.',funciona:'Las listas de recursos están entre los formatos más guardados.',como:['Slide 1: las X herramientas que uso para [resultado concreto].','Una herramienta por slide: nombre + para qué sirve + caso de uso.','Añade si es gratuita o de pago.','Penúltima: cómo las combinas en un flujo.','CTA de comentar para recibir la lista completa.'],links:['https://www.instagram.com/p/DGlaBPePg36/','https://www.instagram.com/p/DYdJuujDXFz/']},
+  {cat:'n',group:'Educación',name:'Carrusel Glosario / Diccionario',consiste:'Defines los términos técnicos de tu sector en lenguaje simple.',funciona:'Combate la sensación de estar perdido. Te posiciona como el que traduce lo complicado.',como:['"¿No entiendes X o Y? Este es tu glosario".','Un término por slide: definición en una frase + mini-ejemplo práctico.','Usa lenguaje de persona, no de manual.','Incluye algún término que la gente crea que sabe pero confunde.','CTA de guardar y compartir con quien empieza.'],links:['https://www.instagram.com/p/DX7oZK-kWLQ/','https://www.instagram.com/p/DXe8FZxkT4v/']},
+  {cat:'n',group:'Educación',name:'Carrusel Proceso paso a paso',consiste:'Desglosas un proceso complejo en pasos claros y numerados, uno por slide.',funciona:'El paso a paso se guarda para ejecutarse después. La numeración da sensación de progreso.',como:['Slide 1: promesa de resultado + facilidad.','Slide 2: qué vas a lograr al completar el proceso.','Un paso por slide, autocontenido, con la acción concreta.','Cada paso termina con el resultado parcial visible.','CTA de guardar y aplicar hoy.'],links:['https://www.instagram.com/p/DZv5zzODheH/','https://www.instagram.com/p/DTYUoztkXS0/']},
+  {cat:'n',group:'Comunidad',name:'Respondiendo comentarios',consiste:'Usas una pregunta o comentario real de tu audiencia como gancho y guion del vídeo. Bonus points si lo usas para responder a haters dándoles un zasca elegante.',funciona:'El comentario ya es un gancho probado por tu propia audiencia. Alimenta un loop infinito de contenido.',como:['Elige el comentario más representativo de una duda recurrente.','Muestra la burbuja del comentario real en pantalla como gancho.','Valida la pregunta antes de responder.','Respuesta estructurada en 2-3 pasos con un giro de valor inesperado.','CTA: "Déjame tu pregunta y la respondo en el próximo".'],links:['https://vm.tiktok.com/ZNRTfUe6S/','https://www.instagram.com/reel/DV8kQk6ExUs/']},
+  {cat:'n',group:'Comunidad',name:'Carrusel personal',consiste:'Compartes aprendizajes del proceso, algo de tu vida personal o trayectoria para que tu audiencia te conozca más allá de los consejos profesionales.',funciona:'La conexión personal convierte seguidores en comunidad y comunidad en clientes.',como:['Slide 1: un titular que enganche desde lo personal.','Slides 2-5: momentos o aprendizajes reales mezclando lo profesional con lo humano.','Incluye al menos un detalle personal concreto.','Tono íntimo, como si escribieras en tu diario pero lo compartieras con alguien de confianza.','CTA a comentarios.'],links:['https://www.instagram.com/p/DZOBw2dlHbJ/','https://www.instagram.com/p/DLxLr5cuqoC/','https://www.instagram.com/p/DW9272FjUiP/']},
+  {cat:'n',group:'Actualidad',name:'Comentando noticia de actualidad',consiste:'Opinas sobre algo que acaba de pasar en tu sector y lo conectas con lo que significa para tu audiencia.',funciona:'La actualidad genera urgencia y relevancia inmediata. El algoritmo premia contenido sobre temas en subida.',como:['Titular de impacto + "ÚLTIMA HORA" o fecha.','Explica qué pasó en lenguaje simple.','Por qué importa esto específicamente a tu audiencia.','Tu opinión o recomendación concreta sobre cómo actuar.','CTA de seguirte para no perderse lo que viene.'],links:['https://www.instagram.com/reel/DYo5HKhA2Dx/','https://www.instagram.com/reel/DZ2t7Jjj9jR/']},
+  {cat:'n',group:'Actualidad',name:'Rutina o sistema que uso',consiste:'Compartes tu proceso personal para hacer algo de forma consistente.',funciona:'Los emprendedores buscan sistemas probados, no teoría. Ver el proceso real genera confianza y guardados.',como:['Anuncia qué sistema es y el resultado que produce.','Recorre cada paso de la rutina de forma visual o enumerada.','Incluye las herramientas o recursos que usas en cada paso.','Muestra el antes sin sistema vs el ahora con sistema.','CTA a recurso gratuito.'],links:['https://www.instagram.com/reel/DTGtBnEAGQP/','https://www.instagram.com/reel/DR2xhufAHhj/']},
+  {cat:'s',group:'Transformación',name:'Antes vs Ahora',consiste:'Muestras la transformación de un cliente o la tuya propia de forma concreta y medible.',funciona:'Una transformación real con datos concretos da credibilidad que ningún argumento puede igualar.',como:['Declara el dolor del "antes" con honestidad y una cifra o situación concreta.','Muestra brevemente ese estado anterior sin dramatizar.','Introduce el cambio clave: qué decisión, sistema o herramienta lo provocó.','Revela el "ahora" con la mejora cuantificada.','CTA hacia más información o una conversación directa.'],links:['https://www.instagram.com/reel/DWT8sypoy3W/','https://vm.tiktok.com/ZNRTfWSst/','https://vm.tiktok.com/ZNRTftW2f/','https://vm.tiktok.com/ZNRTfnkeM/']},
+  {cat:'s',group:'Transformación',name:'Ejemplo de transformación',consiste:'Cuentas el recorrido de un cliente real desde su punto de partida hasta el resultado concreto.',funciona:'Lo concreto vence a lo abstracto. Un ejemplo real es prueba social y elimina el "a mí no me va a funcionar".',como:['Gancho que llame la atención sobre el antes.','Presenta el punto de partida real: dónde estaba, qué problema tenía.','El proceso concreto que siguió, sin saltarte los pasos difíciles.','El resultado medible con un dato específico.','CTA a que comenten si quieren tener esa transformación.'],links:['https://www.instagram.com/reel/DURipk9Dcci/']},
+  {cat:'s',group:'Prueba social',name:'Detrás de escenas',consiste:'Muestras el proceso real de cómo trabajas sin filtros.',funciona:'La transparencia genera confianza. Ver cómo trabajas elimina la incertidumbre y convierte observadores en compradores.',como:['Elige un momento real del proceso: una llamada, una revisión, una entrega.','Graba sin guion, dejando que el proceso hable solo.','Añade contexto en texto: qué está pasando y por qué es valioso.','Muestra el resultado final o el momento de satisfacción si es posible.'],links:['https://vm.tiktok.com/ZNRTfCPmw/','https://www.instagram.com/reel/DYqBTDLRDYq/','https://vm.tiktok.com/ZNRTXtjLF/','https://vm.tiktok.com/ZNRTfQ8CA/']},
+  {cat:'s',group:'Prueba social',name:'Carrusel de resultados',consiste:'Recopilas resultados reales de clientes en un carrusel que demuestra que tu método funciona.',funciona:'La prueba social en cantidad tiene efecto acumulativo: uno puede ser suerte, diez son sistema.',como:['Enseña los resultados que quiere tu audiencia.','Añade pruebas, explicaciones, el proceso para darte autoridad.','CTA a tus productos o recursos gratuitos.'],links:['https://www.instagram.com/p/DXfqQKRDEdQ/','https://www.instagram.com/p/DXZv2_XlOD0/','https://www.instagram.com/p/C-8B9W0Jvug/']},
+  {cat:'s',group:'Prueba social',name:'Minireel de resultados',consiste:'Un reel corto que muestra capturas de pantalla reales de resultados de clientes para despertar el deseo de conseguir lo mismo.',funciona:'Las capturas reales tienen más credibilidad que cualquier promesa. Activa el FOMO y la aspiración al mismo tiempo.',como:['Elige el horizonte del que quieres hablar y busca capturas reales que lo representen.','Busca una canción que encaje para ir añadiéndolos al ritmo de la música.','CTA a comentar para producto o lead magnet.'],links:['https://www.instagram.com/reel/C8CDpheN7lU/','https://www.instagram.com/reel/DQmu4KUCcZ9/','https://www.instagram.com/reel/DP_oP_qDYM-/']}
+];
+
+const DIST={crecer:{v:0.50,n:0.40,s:0.10},comunidad:{v:0.35,n:0.50,s:0.15},vender:{v:0.25,n:0.35,s:0.40}};
+const GOAL_LABELS={crecer:'Crecer',comunidad:'Comunidad',vender:'Vender'};
+const DAYS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+let currentUser=null,selectedGoal=null,freq=5,calendarData=[],libCat='all',libQuery='';
+
+async function handleLogin(){
+  const email=document.getElementById('email-input').value.trim().toLowerCase();
+  const errEl=document.getElementById('login-error'),btn=document.getElementById('login-btn');
+  if(!email||!email.includes('@')){errEl.textContent='Introduce un email válido.';return;}
+  btn.disabled=true;btn.textContent='Verificando...';errEl.textContent='';
+  try{
+    const res=await fetch(`${SCRIPT_URL}?email=${encodeURIComponent(email)}`);
+    const data=await res.json();
+    if(data.access){currentUser=email;document.getElementById('user-email-display').textContent=email;document.getElementById('login-screen').style.display='none';document.getElementById('app-screen').style.display='flex';loadSavedCalendar();renderLib();}
+    else{errEl.textContent='Este email no tiene acceso. Contacta con Nina si crees que es un error.';}
+  }catch(e){errEl.textContent='Error de conexión. Inténtalo de nuevo.';}
+  btn.disabled=false;btn.textContent='Entrar';
+}
+document.getElementById('email-input').addEventListener('keydown',e=>{if(e.key==='Enter')handleLogin();});
+function handleLogout(){currentUser=null;document.getElementById('app-screen').style.display='none';document.getElementById('login-screen').style.display='flex';document.getElementById('email-input').value='';document.getElementById('login-error').textContent='';}
+function switchTab(tab,btn){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+tab).classList.add('active');btn.classList.add('active');}
+function selectGoal(goal,el){selectedGoal=goal;document.querySelectorAll('.goal-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');updateDist();document.getElementById('gen-btn').disabled=false;}
+function updateFreq(val){freq=parseInt(val);document.getElementById('freq-display').textContent=freq+' posts/semana';if(selectedGoal)updateDist();}
+function updateDist(){const total=freq*4,d=DIST[selectedGoal],v=Math.round(total*d.v),s=Math.round(total*d.s),n=total-v-s;document.getElementById('d-v').textContent=v+' posts';document.getElementById('d-n').textContent=n+' posts';document.getElementById('d-s').textContent=s+' posts';document.getElementById('d-v-p').textContent=Math.round(d.v*100)+'% del mes';document.getElementById('d-n-p').textContent=Math.round((1-d.v-d.s)*100)+'% del mes';document.getElementById('d-s-p').textContent=Math.round(d.s*100)+'% del mes';}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(total){const d=DIST[selectedGoal],nV=Math.round(total*d.v),nS=Math.round(total*d.s),nN=total-nV-nS;function fill(arr,count){let p=[];while(p.length<count)p=p.concat(shuffle(arr));return p.slice(0,count);}const vF=fill(FORMATS.filter(f=>f.cat==='v'),nV).map(f=>({...f}));const nF=fill(FORMATS.filter(f=>f.cat==='n'),nN).map(f=>({...f}));const sF=fill(FORMATS.filter(f=>f.cat==='s'),nS).map(f=>({...f}));const types=shuffle([...Array(nV).fill('v'),...Array(nN).fill('n'),...Array(nS).fill('s')]);const reordered=[],rem=[...types];let last=null;while(rem.length>0){let placed=false;for(let i=0;i<rem.length;i++){if(rem[i]!==last||rem.length===1){reordered.push(rem.splice(i,1)[0]);last=reordered[reordered.length-1];placed=true;break;}}if(!placed){reordered.push(rem.shift());last=reordered[reordered.length-1];}}let vi=0,ni=0,si=0;return reordered.map(t=>t==='v'?vF[vi++]:t==='n'?nF[ni++]:sF[si++]);}
+function getPublishDays(f){if(f>=7)return[0,1,2,3,4,5,6];const step=7/f,days=[];for(let i=0;i<f;i++)days.push(Math.round(i*step)%7);return days.sort((a,b)=>a-b);}
+function generateCalendar(){if(!selectedGoal)return;const total=freq*4,pool=buildPool(total),publishDays=getPublishDays(freq);calendarData=[];let idx=0;for(let week=1;week<=4;week++){const posts=[];for(let d=0;d<7;d++){if(publishDays.includes(d)&&idx<pool.length)posts.push({day:DAYS[d],format:pool[idx++]});}calendarData.push({week,posts});}saveCalendar();renderCalendar();document.getElementById('cal-setup-panel').style.display='none';document.getElementById('cal-display').style.display='block';}
+function saveCalendar(){if(!currentUser)return;localStorage.setItem('cal_'+currentUser,JSON.stringify({goal:selectedGoal,freq,data:calendarData}));}
+function loadSavedCalendar(){if(!currentUser)return;const saved=localStorage.getItem('cal_'+currentUser);if(!saved)return;try{const obj=JSON.parse(saved);selectedGoal=obj.goal;freq=obj.freq;calendarData=obj.data;renderCalendar();document.getElementById('cal-setup-panel').style.display='none';document.getElementById('cal-display').style.display='block';}catch(e){}}
+function showSetup(){document.getElementById('cal-display').style.display='none';document.getElementById('cal-setup-panel').style.display='block';}
+
+function renderCalendar(){
+  document.getElementById('cal-title').textContent=GOAL_LABELS[selectedGoal]+' · '+freq+' posts/semana';
+  let html='';
+  calendarData.forEach(({week,posts})=>{
+    html+=`<div class="week-block" data-week="${week}"><div class="week-label">Semana ${week}</div>`;
+    posts.forEach(({day,format})=>{
+      const pillClass='pill-'+format.cat;
+      const label=format.cat==='v'?'Viralidad':format.cat==='n'?'Nutrir':'Ventas';
+      const idx=FORMATS.findIndex(f=>f.name===format.name);
+      const uid=`d${week}_${idx}_${Math.random().toString(36).slice(2,6)}`;
+      html+=`<div class="day-item"><div class="day-row" onclick="toggleDay('${uid}',this)"><div class="day-name">${day}</div><div class="format-name-cal">${format.name}</div><span class="cat-pill ${pillClass}">${label}</span><span class="day-chevron" id="dc_${uid}">▼</span></div><div class="day-detail" id="${uid}">${buildDetailHTML(FORMATS[idx])}</div></div>`;
+    });
+    html+='</div>';
+  });
+  document.getElementById('cal-body').innerHTML=html;
+}
+
+function toggleDay(id,rowEl){
+  const detail=document.getElementById(id),chevron=document.getElementById('dc_'+id),open=detail.classList.contains('open');
+  detail.classList.toggle('open',!open);chevron.classList.toggle('open',!open);rowEl.classList.toggle('row-open',!open);
+}
+
+function buildDetailHTML(f){
+  if(!f)return'';
+  const linksHtml=(f.links||[]).map((l,i)=>{let t='Ver';if(l.includes('tiktok'))t='TikTok';else if(l.includes('/reel/'))t='Reel';else if(l.includes('/p/'))t='Carrusel';return`<a class="detail-link" href="${l}" target="_blank" rel="noopener">${t} ${i+1}</a>`;}).join('');
+  return`<div class="detail-section"><div class="detail-title">En qué consiste</div><div class="detail-text">${f.consiste}</div></div><div class="detail-section"><div class="detail-title">Por qué funciona</div><div class="detail-text">${f.funciona}</div></div><div class="detail-section"><div class="detail-title">Cómo hacerlo tú</div><ul class="detail-steps">${f.como.map((s,i)=>`<li><span class="step-n">${i+1}.</span><span>${s}</span></li>`).join('')}</ul></div>${linksHtml?`<div class="detail-section"><div class="detail-title">Ejemplos</div><div class="detail-links">${linksHtml}</div></div>`:''}`;
+}
+
+function downloadPDF(){
+  const{jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  doc.setFillColor(255,255,255);doc.rect(0,0,210,297,'F');
+  doc.setFontSize(13);doc.setFont('helvetica','bold');doc.setTextColor(212,101,42);doc.text('Tu calendario de los proximos 30 dias',15,18);
+  doc.setFontSize(10);doc.setFont('helvetica','normal');doc.setTextColor(100,100,100);doc.text('Objetivo: '+GOAL_LABELS[selectedGoal]+'  |  '+freq+' posts/semana',15,26);
+  doc.setDrawColor(220,215,210);doc.line(15,30,195,30);
+  let y=38;
+  const wColors=[[null],[108,92,231],[0,168,120],[225,112,85],[9,132,227]];
+  const wBgs=[[null],[238,240,255],[224,250,244],[254,240,235],[227,242,253]];
+  const catColors={v:[91,80,200],n:[26,138,82],s:[212,101,42]};
+  const catBg={v:[236,234,254],n:[226,245,236],s:[253,240,232]};
+  calendarData.forEach(({week,posts})=>{
+    if(y>265){doc.addPage();doc.setFillColor(255,255,255);doc.rect(0,0,210,297,'F');y=20;}
+    const wc=wColors[week],wb=wBgs[week];
+    doc.setFillColor(wb[0],wb[1],wb[2]);doc.roundedRect(15,y-3,180,8,2,2,'F');
+    doc.setFontSize(8);doc.setFont('helvetica','bold');doc.setTextColor(wc[0],wc[1],wc[2]);doc.text('SEMANA '+week,19,y+2.5);y+=10;
+    posts.forEach(({day,format})=>{
+      if(y>272){doc.addPage();doc.setFillColor(255,255,255);doc.rect(0,0,210,297,'F');y=20;}
+      doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(120,115,110);doc.text(day,15,y+4);
+      doc.setTextColor(17,17,24);doc.text(format.name,38,y+4,{maxWidth:108});
+      const c=catColors[format.cat],bg=catBg[format.cat];
+      doc.setFillColor(bg[0],bg[1],bg[2]);doc.roundedRect(152,y,42,6,2,2,'F');
+      doc.setFontSize(7);doc.setFont('helvetica','bold');doc.setTextColor(c[0],c[1],c[2]);
+      doc.text(format.cat==='v'?'Viralidad':format.cat==='n'?'Nutrir':'Ventas',173,y+4.2,{align:'center'});
+      doc.setDrawColor(230,225,220);doc.line(15,y+8,195,y+8);y+=10;
+    });y+=5;
+  });
+  doc.setFontSize(8);doc.setFont('helvetica','italic');doc.setTextColor(180,175,170);doc.text('App exclusiva para alumnos del Club del Billete y Nexus',105,290,{align:'center'});
+  doc.save('calendario-30dias.pdf');
+}
+
+function setLibCat(cat,btn){
+  libCat=cat;
+  document.querySelectorAll('.lib-filter').forEach(b=>b.className='lib-filter');
+  const cls={all:'active-all',v:'active-v',n:'active-n',s:'active-s'}[cat];
+  btn.classList.add(cls);
+  renderLib();
+}
+
+function filterLib(q){libQuery=q.toLowerCase();renderLib();}
+
+function renderLib(){
+  const list=document.getElementById('lib-list');
+  const filtered=FORMATS.filter(f=>{const matchCat=libCat==='all'||f.cat===libCat;const matchQ=!libQuery||f.name.toLowerCase().includes(libQuery)||f.consiste.toLowerCase().includes(libQuery);return matchCat&&matchQ;});
+  let html='',lastGroup='';
+  filtered.forEach(f=>{
+    const realIdx=FORMATS.indexOf(f);
+    if(f.group!==lastGroup&&!libQuery){html+=`<div class="lib-group-title">${f.group}</div>`;lastGroup=f.group;}
+    const pillClass='pill-'+f.cat,label=f.cat==='v'?'Viralidad':f.cat==='n'?'Nutrir':'Ventas';
+    const linksHtml=(f.links||[]).map((l,j)=>{let t='Ver';if(l.includes('tiktok'))t='TikTok';else if(l.includes('/reel/'))t='Reel';else if(l.includes('/p/'))t='Carrusel';return`<a class="detail-link" href="${l}" target="_blank" rel="noopener">${t} ${j+1}</a>`;}).join('');
+    html+=`<div class="lib-card" id="lcard${realIdx}">
+      <div class="lib-card-header" onclick="toggleLib(${realIdx},'${f.cat}')">
+        <div class="lib-card-name">${f.name}</div>
+        <span class="cat-pill ${pillClass}" style="margin-right:8px">${label}</span>
+        <span class="chevron" id="lc${realIdx}">▼</span>
+      </div>
+      <div class="lib-card-body cat-${f.cat}" id="lb${realIdx}">
+        <div class="detail-section"><div class="detail-title">En qué consiste</div><div class="detail-text">${f.consiste}</div></div>
+        <div class="detail-section"><div class="detail-title">Por qué funciona</div><div class="detail-text">${f.funciona}</div></div>
+        <div class="detail-section"><div class="detail-title">Cómo hacerlo tú</div><ul class="detail-steps">${f.como.map((s,j)=>`<li><span class="step-n">${j+1}.</span><span>${s}</span></li>`).join('')}</ul></div>
+        ${linksHtml?`<div class="detail-section"><div class="detail-title">Ejemplos</div><div class="detail-links">${linksHtml}</div></div>`:''}
+      </div>
+    </div>`;
+  });
+  if(!html)html='<p style="color:var(--text2);font-size:13px;padding:20px 0">No hay formatos que coincidan.</p>';
+  list.innerHTML=html;
+}
+
+function toggleLib(idx,cat){
+  const body=document.getElementById('lb'+idx),chev=document.getElementById('lc'+idx),card=document.getElementById('lcard'+idx);
+  const open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  chev.classList.toggle('open',!open);
+  card.classList.remove('open-v','open-n','open-s');
+  if(!open) card.classList.add('open-'+cat);
+}
+</script>
+</body>
+</html>
